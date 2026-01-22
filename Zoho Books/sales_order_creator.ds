@@ -1,0 +1,88 @@
+/
+This is a sample function. Uncomment to execute or make changes to this function.
+salesorderID = salesorder.get("salesorder_id");
+salesorderdate = salesorder.get("date").toDate();
+organizationID = organization.get("organization_id");
+/
+salesorderID = salesorder.get("salesorder_id");
+salesorderNumber = salesorder.get("salesorder_number");
+Account = salesorder.get("customer_name");
+Name = salesorder.get("customer_name").get("id");
+order_date = salesorder.get("date_formatted");
+phoneNumber = salesorder.get("billing_address").get("phone");
+street = salesorder.get("billing_address").get("address");
+city = salesorder.get("billing_address").get("city");
+state = salesorder.get("billing_address").get("state");
+postalCode = salesorder.get("billing_address").get("zip");
+country = salesorder.get("billing_address").get("country");
+status = salesorder.get("status");
+totalAmount = salesorder.get("total");
+//for items subform
+subformList = List();
+// get line items
+lineItems = salesorder.get("line_items");
+for each  item in lineItems
+{
+	subformEntry = Map();
+	subformEntry.put("Item_Code",item.get("item_id"));
+	// Field name in subform
+	subformEntry.put("Item_Name",item.get("name"));
+	// Field name in subform
+	subformEntry.put("Quantity",item.get("quantity"));
+	// Field name in subform
+	subformEntry.put("Unit_Price",item.get("sales_rate"));
+	// Field name in subform
+	subformEntry.put("Amount",item.get("item_total"));
+	// Field name in subform
+	subformList.add(subformEntry);
+	// Add each item to the subform list
+}
+// for each item in lineItems
+// {
+// itemCode = item.get("item_id");
+// itemName = item.get("name");
+// Quantity = item.get("quantity");
+// UnitPrice = item.get("sales_rate");
+// Amount = item.get("item_total");
+// totalAmount = item.get("sub_total");
+// }
+// map the address fields
+addressmap = Map();
+addressmap.put("district_city",city);
+addressmap.put("country",country);
+addressmap.put("address_line_1",street);
+addressmap.put("state_province",state);
+addressmap.put("postal_Code",postalCode);
+// map the fields in creator
+creatormap = Map();
+creatormap.put("Sales_Order_Number",salesorderNumber);
+creatormap.put("Account",Account);
+creatormap.put("Name",Name);
+creatormap.put("Account",Account);
+creatormap.put("Date_field",order_date);
+creatormap.put("Mobile_Number",phoneNumber);
+creatormap.put("Address",addressmap);
+creatormap.put("Order_Status",status);
+creatormap.put("Item_Details",subformList);
+creatormap.put("Total_Amount",totalAmount);
+//info creatormap;
+search = zoho.creator.getRecords("ronoxdemo","manufacturing-inventory","Sales_Order_Report","ID ==" + salesorderID,1,1,"creator");
+info search;
+if(search.get("code") == "3100")
+{
+	//if no record exists
+	//  create record
+	creatorAccount = zoho.creator.createRecord("ronodemo","manufacturing-inventory","Sales_Order",creatormap,Map(),"creator");
+}
+else
+{
+	info "not found";
+}
+// else if(search.get("code") == "3000")
+// {
+// //if record exists
+// // update record
+// creatorid = search.get("data").get(0).get("ID");
+// creatorAccount = zoho.creator.updateRecord("ronoxdemo","manufacturing-inventory","All_Customers",creatorid,creatormap,Map(),"creator");
+// }
+info creatorAccount;
