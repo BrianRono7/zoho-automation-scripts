@@ -1,0 +1,13 @@
+// This is a sample function. Uncomment to execute or make changes to this function.
+billID = bill.get("bill_id");
+billDate = bill.get("date").toDate();
+organizationID = organization.get("organization_id");
+info organizationID;
+// 794749764  - org id
+response = invokeurl
+[
+	url :"https://www.zohoapis.com/books/v3/bills/3629156000007018068/attachment?organization_id=794749764"
+	type :GET
+	connection:"books"
+];
+info response;
